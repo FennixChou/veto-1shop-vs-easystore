@@ -94,7 +94,55 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 </table></div>
 <div class="note"><strong>最小可行組合（建議）</strong>：CMT 基礎款（2,800/月＝33,600/年，即原規劃預算）＋藍芽條碼掃描槍（一次性約 2-4 千）→ 進貨/出貨/盤點三環節全掃碼，VETO 原廠 UPC 直接沿用，並與 EasyStore 官方整合同步。1shop 側的同步深度連 CMT 官網都未寫明——又一個「需要別人證明做得到」的環節。</div>
 
-<h2>六、B2C 導購對決（1shop 的主場，誠實評）</h2>
+<h2>六、CMT 進銷存串接與 B2B 月結全流程詳析</h2>
+<h3>6-1 CMT 是什麼、費用多少</h3>
+<p>CMT 雲端進銷存（雲端行動科技，cloudmaker.com.tw）＝本案規劃中的「進銷存＋應收＋發票」層——開店平台管前台接單，CMT 管倉庫與錢。</p>
+<div class="tbl"><table>
+<tr><th>方案</th><th>月費</th><th>本案用到的功能</th></tr>
+<tr><td>基礎款</td><td class="num">NT$2,800 起/月（33,600/年）</td><td>進銷存（進貨/銷貨/庫存）、商品條碼＋標籤列印、藍芽掃描槍、手機掃碼盤點、<strong>各期帳款應收管理／應收沖帳／應收總額</strong>、電子發票（財政部加值中心驗證）、iPad POS</td></tr>
+<tr><td>智能款</td><td class="num">NT$6,000 起/月</td><td>基礎款全部＋<strong>多通路庫存自動同步</strong>（多平台賣場同庫存）</td></tr>
+<tr><td>客製整合／私有雲</td><td class="num">報價制</td><td>特殊串接需求</td></tr>
+</table></div>
+
+<h3>6-2 CMT × 兩平台的串接深度（本對決的隱形決勝點）</h3>
+<div class="tbl"><table>
+<tr><th></th><th>CMT × EasyStore</th><th>CMT × 1shop</th></tr>
+<tr><td>整合形式</td><td><span class="good">官方 App 掛牌於 EasyStore App Store</span>（easystore.co/apps/cmt-erp-order-synchronisation）</td><td><span class="mid">CMT 官網文案稱「已與 1shop 串接」</span>（multi-store-management 頁），無專屬整合頁</td></tr>
+<tr><td>同步範圍</td><td>即時<strong>庫存／訂單／會員</strong>同步、防超賣（官方 App 頁明載）</td><td><span class="mid">單向或雙向未寫明</span>——需向 CMT 業務確認（07-311-1183）</td></tr>
+<tr><td>結構性限制</td><td>EasyStore API 商品/訂單可讀寫＋Webhook → CMT 可回寫庫存到前台</td><td><span class="bad">1shop API 僅訂單唯讀、無 webhook</span>（§四）→ 合理推論 CMT 大概率只能「拉訂單」、<strong>無法回寫庫存到 1shop 前台</strong>＝前台庫存數不會自動更新、超賣風險自負（此為依 API 文件之推論，最終以 CMT 業務答覆為準）</td></tr>
+<tr><td>訂單拋轉開銷貨單</td><td>可（同步訂單→CMT 開銷貨單→庫存扣減＋應收+1 筆）</td><td>待確認</td></tr>
+</table></div>
+
+<h3>6-3 B2B 賒銷月結全流程（七步 SOP，沿用 v2 報告驗證版）</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>步驟</th><th>做什麼</th><th>誰負責</th></tr>
+<tr><td class="num">1</td><td>邀請開戶</td><td>逐家發批發官網帳號，內定價格表與（合約載明）信用額度</td><td>老闆／業務</td></tr>
+<tr><td class="num">2</td><td>經銷商下單</td><td>登入批發官網見經銷價與專屬品項，付款方式選「月結匯款」（銀行轉帳，不即時付款）</td><td>經銷商</td></tr>
+<tr><td class="num">3</td><td>審單放行</td><td>後台見批發單→查該經銷商 CMT 應收餘額是否超過額度（<span class="mid">人工判斷，平台無自動鎖單</span>）</td><td>老闆／內勤</td></tr>
+<tr><td class="num">4</td><td>出貨＋記應收</td><td>掃碼出貨（§五）；訂單拋轉 CMT 開銷貨單→庫存扣減、應收帳款 +1 筆</td><td>CMT 自動＋倉庫</td></tr>
+<tr><td class="num">5</td><td>月末對帳</td><td>CMT 彙總該經銷商當月出貨（各期帳款應收管理），產出對帳明細寄送確認</td><td>內勤＋CMT</td></tr>
+<tr><td class="num">6</td><td>開立發票</td><td>對帳無誤→開當月彙總電子發票（CMT，財政部加值中心驗證）</td><td>CMT</td></tr>
+<tr><td class="num">7</td><td>收款沖帳</td><td>經銷商於約定天期（如次月 10 日）匯款→CMT 應收沖帳、餘額歸零、額度釋放</td><td>經銷商→內勤</td></tr>
+</table></div>
+<div class="note"><strong>月結走銀行匯款、不經金流商＝不付刷卡手續費</strong>——B2B 占比越高，全案金流費越低（TCO 試算已按此原則只計 B2C 刷卡額）。</div>
+
+<h3>6-4 各層責任分界（一張表看懂誰管什麼）</h3>
+<div class="tbl"><table>
+<tr><th>層</th><th>負責</th><th>不負責</th></tr>
+<tr><td>EasyStore（前台）</td><td>B2C 官網、批發門戶、分級價、接單</td><td>應收、對帳、發票、庫存帳</td></tr>
+<tr><td>CMT（進銷存層）</td><td>庫存（含條碼進出貨盤點）、應收／沖帳／帳齡、對帳單、電子發票</td><td>前台頁面、金流</td></tr>
+<tr><td>銀行匯款</td><td>B2B 收款（零手續費）</td><td>—</td></tr>
+<tr><td>人工（內勤）</td><td>額度審單、逾期追蹤（寫進經銷合約：逾期 N 天停止供貨）</td><td>—</td></tr>
+</table></div>
+
+<h3>6-5 導入前必問 CMT 業務的三題</h3>
+<ul>
+<li>客戶<strong>對帳單</strong>的格式與寄送方式？（官方頁確認有應收管理／沖帳／發票，但對帳單樣式未明載）</li>
+<li>EasyStore 批發訂單以「未付款」狀態拋轉時，CMT 的對應處理？</li>
+<li>與 1shop 的庫存同步是單向還是雙向？（若僅拉單不回寫，1shop 組合的庫存帳等於斷鏈）</li>
+</ul>
+
+<h2>七、B2C 導購對決（1shop 的主場，誠實評）</h2>
 <div class="tbl"><table>
 <tr><th></th><th>1shop</th><th>EasyStore</th></tr>
 <tr><td>一頁式銷售頁</td><td><span class="good">原生強項</span>，10 分鐘建頁</td><td><span class="bad">無原生</span>，靠 CSS 隱藏頁首導覽湊</td></tr>
@@ -104,7 +152,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 <tr><td>資料可攜</td><td><span class="bad">僅訂單可匯出</span>；商品/會員匯出查無</td><td>商品/會員/訂單可匯出</td></tr>
 </table></div>
 
-<h2>七、風險備忘（兩邊都列）</h2>
+<h2>八、風險備忘（兩邊都列）</h2>
 <ul>
 <li><span class="bad">1shop 平台列管事件</span>：2026-06-25 官方公告，免費共用網址 <code>*.1shop-app.com</code> 遭數位發展部依《詐欺犯罪危害防制條例》DNS 封鎖（自訂網域商店不受影響）。VETO 會用自訂網域故無直接衝擊，但顯示平台生態曾被詐騙賣家大量使用——品牌形象與長期穩定性的隱性風險。</li>
 <li>1shop 客服僅 LINE、平日 08:30-17:30；無 7×24。</li>
@@ -112,16 +160,16 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 <li>EasyStore 電子發票非原生（靠綠界或「e首發票」加值），成本併入導入試算。</li>
 </ul>
 
-<h2>八、適用性結論與情境建議</h2>
+<h2>九、適用性結論與情境建議</h2>
 <div class="tbl"><table>
 <tr><th>情境</th><th>建議</th></tr>
-<tr><td>VETO 主站（B2B 經銷＋B2C＋AI 代管＋條碼進銷存）</td><td><span class="good">EasyStore 成長版＋CMT 基礎款＋掃描槍</span>——四大需求全數有官方依據的實現路徑；簽約前完成 §七的兩項業務書面確認</td></tr>
+<tr><td>VETO 主站（B2B 經銷＋B2C＋AI 代管＋條碼進銷存）</td><td><span class="good">EasyStore 成長版＋CMT 基礎款＋掃描槍</span>——四大需求全數有官方依據的實現路徑；簽約前完成 §八的兩項業務書面確認</td></tr>
 <tr><td>純 B2C 衝單／團購／廣告導購（無 B2B、無 AI、品項少）</td><td>1shop 有性價比（月 2,600 零抽成）——但這不是 VETO 的商業模式</td></tr>
 <tr><td>混搭：1shop 當活動前端＋EasyStore 主站</td><td><span class="mid">僅限短期檔期</span>——1shop API 唯讀＝庫存無法同步、訂單要人工併帳；常態雙站會把倉庫帳拆成兩本，與條碼進銷存目標背道而馳。若要一頁式活動頁，先評估 EasyStore 頁面客製或外掛 landing page 工具，成本可能低於養第二個平台</td></tr>
-<tr><td>齊飛若提案 1shop 建站</td><td><span class="bad">依本報告，B2B 四項＋可寫 API＋條碼庫存三關全過不了</span>——要求齊飛逐項書面舉證（附後台截圖），舉證不出即改提 EasyStore 或 Shopify 底層</td></tr>
+<tr><td>齊飛若提案 1shop 建站</td><td><span class="bad">依本報告，B2B 四項＋可寫 API＋條碼庫存三關全過不了</span>——要求齊飛逐項書面舉證（附後台截圖，§六-5 的 CMT 三題一併問），舉證不出即改提 EasyStore 或 Shopify 底層</td></tr>
 </table></div>
 
-<h2>九、給齊飛（或任何代建商）的驗收問題清單 v2</h2>
+<h2>十、給齊飛（或任何代建商）的驗收問題清單 v2</h2>
 <ul>
 <li>為 VETO 提案的底層平台是哪個？（1shop／Shopify／EasyStore／其他）</li>
 <li>B2B 四項各用什麼功能實現？請附平台官方文件或後台截圖。</li>
@@ -132,12 +180,13 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 <li>網站與資料所有權、合作終止時商品/會員/訂單怎麼帶走？</li>
 </ul>
 
-<h2>十、與 7/9 系列報告的差異</h2>
+<h2>十一、與 7/9 系列報告的差異</h2>
 <ul class="small">
 <li>1shop API 從「疑似訂單唯讀」→ <strong>官方文件證實僅 2 支訂單 GET、無商品/會員/webhook</strong>。</li>
 <li>新增 1shop 免費網址遭數發部封鎖事件（6/25，7/9 盡調時尚未發生後續未追）。</li>
 <li>EasyStore「專屬品項可見性」由 ●可 下修為 ◐需確認；Wholesale Portal 方案歸屬矛盾為本輪新發現。</li>
 <li>新增條碼進出貨進銷存維度（老闆 7/16 需求）：CMT＋掃描槍為最小可行組合。</li>
+<li>新增 §六「CMT 串接與月結全流程詳析」（老闆 7/16 指出原版僅摘要級）：CMT 兩級方案功能費用、與兩平台串接深度對照（1shop 因 API 唯讀推論無法回寫庫存）、月結七步 SOP、責任分界表、導入前問 CMT 三題。</li>
 <li>終局排序不變：EasyStore 仍為 VETO 首選；1shop 定位確認為「短期導購工具」而非主站候選。</li>
 </ul>
 
