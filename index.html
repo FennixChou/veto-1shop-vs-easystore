@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VETO 維托職人包｜1shop vs EasyStore 完整方案評估與適用性報告（2026-07-16）</title>
+<style>
+:root{--bg:#F2ECDF;--surface:#FCFAF4;--surface-2:#F7F1E6;--ink:#22271F;--muted:#62665A;--line:#E4DCCB;
+--primary:#34573B;--primary-strong:#274430;--primary-soft:rgba(52,87,59,.10);--primary-line:rgba(52,87,59,.30);
+--clay:#8F6234;--warn:#96611B;--danger:#AF4636}
+@media (prefers-color-scheme:dark){:root{--bg:#15170F;--surface:#1E2016;--surface-2:#24271B;--ink:#ECE9DE;--muted:#9D9B88;
+--line:#2F3123;--primary:#9BC084;--primary-strong:#B4D49E;--primary-soft:rgba(155,192,132,.14);--primary-line:rgba(155,192,132,.38);
+--clay:#CB9C6E;--warn:#E0AC5B;--danger:#E0806F}}
+:root[data-theme="dark"]{--bg:#15170F;--surface:#1E2016;--surface-2:#24271B;--ink:#ECE9DE;--muted:#9D9B88;
+--line:#2F3123;--primary:#9BC084;--primary-strong:#B4D49E;--primary-soft:rgba(155,192,132,.14);--primary-line:rgba(155,192,132,.38);
+--clay:#CB9C6E;--warn:#E0AC5B;--danger:#E0806F}
+:root[data-theme="light"]{--bg:#F2ECDF;--surface:#FCFAF4;--surface-2:#F7F1E6;--ink:#22271F;--muted:#62665A;--line:#E4DCCB;
+--primary:#34573B;--primary-strong:#274430;--primary-soft:rgba(52,87,59,.10);--primary-line:rgba(52,87,59,.30);
+--clay:#8F6234;--warn:#96611B;--danger:#AF4636}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:44px 22px}
+h1{font-size:1.5rem;font-weight:600;margin:0 0 4px;text-wrap:balance}
+h2{font-size:1.15rem;margin:36px 0 12px;color:var(--primary)}
+h3{font-size:1rem;margin:20px 0 8px}
+.sub{color:var(--muted);font-size:.88rem;margin-bottom:26px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th{font-size:.76rem;letter-spacing:.05em;color:var(--muted);background:var(--surface-2);text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;font-size:.93rem}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:.85rem;color:var(--muted)}
+a{color:var(--primary)}
+.pill{display:inline-block;background:var(--primary-soft);border:1px solid var(--primary-line);color:var(--primary);
+border-radius:999px;padding:1px 10px;font-size:.82rem}
+.good{color:var(--primary);font-weight:600}.bad{color:var(--danger);font-weight:600}.mid{color:var(--warn);font-weight:600}
+.note{background:var(--surface);border-left:3px solid var(--primary);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+.note.warn{border-left-color:var(--warn)}
+ul{padding-left:1.2em}li{margin:6px 0}
+footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line);padding-top:14px}
+.verdict{background:var(--surface);border:1px solid var(--primary-line);border-radius:10px;padding:18px 20px;margin:18px 0}
+</style></head><body><div class="wrap">
+
+<h1>VETO 維托職人包官網建置｜1shop vs EasyStore 完整方案評估與適用性報告</h1>
+<div class="sub">查證日 2026-07-16（全數官方頁面）｜承接 7/9 v2 評估與 EasyStore 深析，本報告為兩平台一對一對決＋新增「刷條碼進出貨進銷存」維度｜如菓・賈維斯製表</div>
+
+<div class="verdict">
+<strong>結論先行：以 VETO 的四大需求（B2B 經銷、B2C 零售、AI 代管 API、條碼進銷存）衡量，EasyStore 四柱皆立，1shop 四柱倒三柱——1shop 不適合當 VETO 主站。</strong><br>
+1shop 唯一明確勝場是「一頁式導購／團購衝單」，那是 EasyStore 的弱項；若未來要做活動檔期衝單，1shop 可考慮當<em>短期行銷前端</em>，但因其 API 僅訂單唯讀、庫存無法同步，不建議常態雙站並行。
+</div>
+
+<h2>一、VETO 需求回顧（評分基準）</h2>
+<ul>
+<li><strong>B2B 經銷四項</strong>：①經銷商分級價 ②經銷專屬品項 ③先出貨後付款月結 ④B2B/B2C 同站雙軌</li>
+<li><strong>AI 代管營運</strong>：API 需可讀寫商品／訂單／會員（自動上架 200+ 品項、改價、管經銷）</li>
+<li><strong>條碼進銷存</strong>（7/16 新增需求）：掃條碼進貨／出貨／盤點，原廠 UPC 條碼直接沿用</li>
+<li><strong>B2C 零售</strong>：品牌官網、型錄式多品項、金流物流發票在地整合</li>
+</ul>
+
+<h2>二、平台定位與方案費用</h2>
+<div class="tbl"><table>
+<tr><th></th><th>1shop 一頁購物</th><th>EasyStore</th></tr>
+<tr><td><strong>定位</strong></td><td>一頁式銷售頁／團購導購工具（10 分鐘開團、FB 廣告衝單）</td><td>品牌電商開店平台（B2C 官網＋原生 B2B 批發門戶）</td></tr>
+<tr><td><strong>方案</strong></td><td>隨用隨付：0 月費＋成交抽 1%（SSL 另計）<br>無限方案：月 2,600（僅年繳 31,200）、0 抽成含 SSL</td><td>標準 1,399／商務 2,799／<strong>成長 5,399</strong>／全能 6,999（月，年繳）<br>全方案 0 抽成；成長版年費 64,788</td></tr>
+<tr><td><strong>金流</strong></td><td>PAYUNi 信用卡 2.0% 起；另支援綠界／藍新／LINE Pay 等</td><td>綠界／藍新／TapPay 官方整合，刷卡約 2.75%（綠界）</td></tr>
+<tr><td><strong>三年平台費<br>（不含建置與金流）</strong></td><td class="num">93,600（無限方案×3 年）</td><td class="num">194,364（成長版×3 年）</td></tr>
+</table></div>
+<div class="note">帳面上 1shop 三年便宜約 10 萬——<strong>但這是「功能不對等」的比較</strong>：差額買到的是 B2B 批發門戶、可讀寫 API 與完整型錄電商。VETO 全案三年 TCO（含建置、CMT 進銷存、金流費）EasyStore 組合約 47.7 萬（7/9 終章報告試算，基準年營收 300 萬）；1shop 組合就算平台費省 10 萬，B2B 四項無解＝經銷體系做不起來，省的是「做不到那件事的錢」。</div>
+
+<h2>三、B2B 四項逐項對決（信心分級：●官方文件確認／◐宣稱或拼裝／○查無）</h2>
+<div class="tbl"><table>
+<tr><th>需求</th><th>1shop</th><th>EasyStore</th></tr>
+<tr><td>① 經銷分級價</td><td><span class="bad">○ 查無</span>——會員僅點數/生日禮/首購禮，無等級差異定價（support.1shop.tw 會員功能）</td><td><span class="good">● 可</span>——Wholesale Portal 自訂價格表＋數量級距，分客群套用（官方功能頁）</td></tr>
+<tr><td>② 經銷專屬品項</td><td><span class="bad">○ 查無</span>——僅 CSS 隱藏優惠顯示，非授權可見機制</td><td><span class="mid">◐ 需確認</span>——批發專屬「價格」確認可行；「僅批發可見商品」的明文條款本輪查無，靠客戶群組機制推測（比 7/9 評估下修，列入業務確認清單）</td></tr>
+<tr><td>③ 賒銷月結</td><td><span class="bad">○ 查無</span>——付款方式僅信用卡/虛擬帳號/超商/貨到付款</td><td><span class="mid">◐ 非原生</span>——「手動付款方式」＋線下對帳；應收/帳齡由 CMT 進銷存承接（原規劃即如此）</td></tr>
+<tr><td>④ B2B/B2C 同站雙軌</td><td><span class="bad">○ 查無</span>——僅二層商品分類的型錄展示，無雙軌模式</td><td><span class="good">● 可</span>——密碼保護批發官網與 B2C 官網共後台共商品庫、各自網址並存（官方文件）</td></tr>
+</table></div>
+<div class="note warn"><strong>EasyStore 本輪新發現（誠實揭露）</strong>：Wholesale Portal 的「方案歸屬」三個來源說法矛盾——官方定價表寫標準/商務/成長「可選擇加購」、官方支援中心舊文寫「僅 Business 方案」、第三方寫「Growth 起」。<strong>簽約前必須要求業務書面確認：成長版是否含批發門戶、有無另計費。</strong></div>
+
+<h2>四、API／AI 代管能力（賈維斯代管營運的命脈）</h2>
+<div class="tbl"><table>
+<tr><th></th><th>1shop</th><th>EasyStore</th></tr>
+<tr><td>API 範圍</td><td><span class="bad">僅訂單 2 支、全唯讀</span>：GET /v1/order（列表）＋ GET /v1/order/{id}（詳情）。<strong>無商品、無會員、無任何寫入端點</strong>（官方 API 文件 support.1shop.tw/api-v1 證實）</td><td><span class="good">商品／訂單／物流等資源可讀寫</span>，開發者文件公開（developers.easystore.co），Partner 帳號免費</td></tr>
+<tr><td>Webhook</td><td><span class="bad">無</span></td><td><span class="good">有</span></td></tr>
+<tr><td>速率限制</td><td>每 app 每 10 秒 10 請求</td><td>動態（回應 header 揭示），超限 429</td></tr>
+<tr><td>對 VETO 的意義</td><td>AI 只能「看訂單」——自動上架 200+ 品項、改價、管經銷、庫存同步<strong>全部做不到</strong></td><td>AI 代管全流程可行（v2 評估：200 品項 API 上架 3-5 天）</td></tr>
+</table></div>
+
+<h2>五、刷條碼進出貨進銷存（7/16 新增維度）</h2>
+<div class="tbl"><table>
+<tr><th>環節</th><th>1shop</th><th>EasyStore</th><th>CMT 雲端進銷存（外掛層）</th></tr>
+<tr><td>商品條碼欄位</td><td><span class="bad">查無</span>（庫存僅「現貨/預購」兩欄）</td><td><span class="good">有</span>＋批次列印 Code-128 標籤</td><td><span class="good">有</span>＋標籤列印、支援藍芽掃描槍</td></tr>
+<tr><td>進貨入庫掃碼</td><td><span class="bad">無</span></td><td><span class="mid">原生弱</span>（未見官方入庫掃碼功能）</td><td><span class="good">可</span>（掃碼進貨）</td></tr>
+<tr><td>出貨掃碼核對</td><td><span class="bad">無</span>（僅超商出貨單 QRCode，非庫存功能）</td><td><span class="good">可</span>——「訂單出貨小幫手」掃碼裝箱防錯</td><td><span class="good">可</span></td></tr>
+<tr><td>盤點掃碼</td><td><span class="bad">無</span></td><td><span class="good">POS 藍芽/相機掃碼盤點</span></td><td><span class="good">手機掃碼盤點</span></td></tr>
+<tr><td>與前台庫存同步</td><td><span class="mid">CMT 官網稱可串 1shop，單/雙向未明——需業務確認</span>；且 1shop API 唯讀，第三方難自行補</td><td><span class="good">CMT 官方掛牌於 EasyStore App Store</span>：即時庫存/訂單/會員同步、防超賣</td><td>基礎款 2,800/月起；智能款（多通路自動同步）6,000/月起</td></tr>
+</table></div>
+<div class="note"><strong>最小可行組合（建議）</strong>：CMT 基礎款（2,800/月＝33,600/年，即原規劃預算）＋藍芽條碼掃描槍（一次性約 2-4 千）→ 進貨/出貨/盤點三環節全掃碼，VETO 原廠 UPC 直接沿用，並與 EasyStore 官方整合同步。1shop 側的同步深度連 CMT 官網都未寫明——又一個「需要別人證明做得到」的環節。</div>
+
+<h2>六、B2C 導購對決（1shop 的主場，誠實評）</h2>
+<div class="tbl"><table>
+<tr><th></th><th>1shop</th><th>EasyStore</th></tr>
+<tr><td>一頁式銷售頁</td><td><span class="good">原生強項</span>，10 分鐘建頁</td><td><span class="bad">無原生</span>，靠 CSS 隱藏頁首導覽湊</td></tr>
+<tr><td>團購開團</td><td><span class="good">原生</span>（表單開團）</td><td><span class="bad">無對應工具</span>，團媽分潤靠聯盟行銷追蹤</td></tr>
+<tr><td>廣告追蹤</td><td>FB Pixel 新舊版＋轉換 API、TikTok Pixel、GA4 官方文件齊</td><td>同級整合皆有</td></tr>
+<tr><td>品牌官網/型錄</td><td><span class="bad">弱</span>——第三方評測：結構不利 SEO、商品多難管理、品牌形象難建立；未找到活躍多品項型錄實例站</td><td><span class="good">本業</span>——型錄/集合/部落格/SEO 齊備</td></tr>
+<tr><td>資料可攜</td><td><span class="bad">僅訂單可匯出</span>；商品/會員匯出查無</td><td>商品/會員/訂單可匯出</td></tr>
+</table></div>
+
+<h2>七、風險備忘（兩邊都列）</h2>
+<ul>
+<li><span class="bad">1shop 平台列管事件</span>：2026-06-25 官方公告，免費共用網址 <code>*.1shop-app.com</code> 遭數位發展部依《詐欺犯罪危害防制條例》DNS 封鎖（自訂網域商店不受影響）。VETO 會用自訂網域故無直接衝擊，但顯示平台生態曾被詐騙賣家大量使用——品牌形象與長期穩定性的隱性風險。</li>
+<li>1shop 客服僅 LINE、平日 08:30-17:30；無 7×24。</li>
+<li><span class="mid">EasyStore 待業務書面確認兩項</span>：①Wholesale Portal 方案歸屬（三來源矛盾，見 §三）②批發專屬品項「可見性隔離」的實作方式。</li>
+<li>EasyStore 電子發票非原生（靠綠界或「e首發票」加值），成本併入導入試算。</li>
+</ul>
+
+<h2>八、適用性結論與情境建議</h2>
+<div class="tbl"><table>
+<tr><th>情境</th><th>建議</th></tr>
+<tr><td>VETO 主站（B2B 經銷＋B2C＋AI 代管＋條碼進銷存）</td><td><span class="good">EasyStore 成長版＋CMT 基礎款＋掃描槍</span>——四大需求全數有官方依據的實現路徑；簽約前完成 §七的兩項業務書面確認</td></tr>
+<tr><td>純 B2C 衝單／團購／廣告導購（無 B2B、無 AI、品項少）</td><td>1shop 有性價比（月 2,600 零抽成）——但這不是 VETO 的商業模式</td></tr>
+<tr><td>混搭：1shop 當活動前端＋EasyStore 主站</td><td><span class="mid">僅限短期檔期</span>——1shop API 唯讀＝庫存無法同步、訂單要人工併帳；常態雙站會把倉庫帳拆成兩本，與條碼進銷存目標背道而馳。若要一頁式活動頁，先評估 EasyStore 頁面客製或外掛 landing page 工具，成本可能低於養第二個平台</td></tr>
+<tr><td>齊飛若提案 1shop 建站</td><td><span class="bad">依本報告，B2B 四項＋可寫 API＋條碼庫存三關全過不了</span>——要求齊飛逐項書面舉證（附後台截圖），舉證不出即改提 EasyStore 或 Shopify 底層</td></tr>
+</table></div>
+
+<h2>九、給齊飛（或任何代建商）的驗收問題清單 v2</h2>
+<ul>
+<li>為 VETO 提案的底層平台是哪個？（1shop／Shopify／EasyStore／其他）</li>
+<li>B2B 四項各用什麼功能實現？請附平台官方文件或後台截圖。</li>
+<li>月結應收與對帳記在哪？能否與 CMT 串接、單向還是雙向？</li>
+<li><strong>（新增）條碼進出貨怎麼做？</strong>掃碼進貨/出貨/盤點各用什麼工具，庫存多久同步一次到前台？</li>
+<li><strong>（新增）API 能否讓我方系統自動上架商品、修改價格？</strong>請附 API 文件連結。</li>
+<li>總報價拆項：建置一次性／平台年費／維護月費／改版計價。</li>
+<li>網站與資料所有權、合作終止時商品/會員/訂單怎麼帶走？</li>
+</ul>
+
+<h2>十、與 7/9 系列報告的差異</h2>
+<ul class="small">
+<li>1shop API 從「疑似訂單唯讀」→ <strong>官方文件證實僅 2 支訂單 GET、無商品/會員/webhook</strong>。</li>
+<li>新增 1shop 免費網址遭數發部封鎖事件（6/25，7/9 盡調時尚未發生後續未追）。</li>
+<li>EasyStore「專屬品項可見性」由 ●可 下修為 ◐需確認；Wholesale Portal 方案歸屬矛盾為本輪新發現。</li>
+<li>新增條碼進出貨進銷存維度（老闆 7/16 需求）：CMT＋掃描槍為最小可行組合。</li>
+<li>終局排序不變：EasyStore 仍為 VETO 首選；1shop 定位確認為「短期導購工具」而非主站候選。</li>
+</ul>
+
+<footer>查證日 2026-07-16，價格與功能以各官網當下頁面為準，正式決策前請以業務書面報價覆核。主要來源：1shop.tw（/plan・support.1shop.tw 會員/付款/api-v1/庫存）｜easystore.co（/zh-tw/pricing・support.easystore.co Wholesale Portal/庫存管理/出貨小幫手・developers.easystore.co）｜cloudmaker.com.tw（/service・/ipadpos・/multi-store-management・/price）｜第三方：loveprint.com.tw 評測、storestarter.co。標「查無」者為官方公開管道查不到，未臆測。本報告為能力面陳述，不構成對任何服務商之推薦或否定。<br>如菓室內裝修・賈維斯｜VETO 報告系列：v1/v2 評估・四平台費用・EasyStore/Cyberbiz/Shopify 深析・對決終章・日本站深拆・本篇</footer>
+</div></body></html>
