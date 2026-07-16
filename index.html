@@ -74,15 +74,64 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 </table></div>
 <div class="note warn"><strong>EasyStore 本輪新發現（誠實揭露）</strong>：Wholesale Portal 的「方案歸屬」三個來源說法矛盾——官方定價表寫標準/商務/成長「可選擇加購」、官方支援中心舊文寫「僅 Business 方案」、第三方寫「Growth 起」。<strong>簽約前必須要求業務書面確認：成長版是否含批發門戶、有無另計費。</strong></div>
 
-<h2>四、API／AI 代管能力（賈維斯代管營運的命脈）</h2>
+<h2>四、開放 API × Claude Code 代管能力詳析（三層拼圖，2026-07-16 深查版）</h2>
+<h3>4-1 三層開放度總覽</h3>
 <div class="tbl"><table>
-<tr><th></th><th>1shop</th><th>EasyStore</th></tr>
-<tr><td>API 範圍</td><td><span class="bad">僅訂單 2 支、全唯讀</span>：GET /v1/order（列表）＋ GET /v1/order/{id}（詳情）。<strong>無商品、無會員、無任何寫入端點</strong>（官方 API 文件 support.1shop.tw/api-v1 證實）</td><td><span class="good">商品／訂單／物流等資源可讀寫</span>，開發者文件公開（developers.easystore.co），Partner 帳號免費</td></tr>
-<tr><td>Webhook</td><td><span class="bad">無</span></td><td><span class="good">有</span></td></tr>
-<tr><td>速率限制</td><td>每 app 每 10 秒 10 請求</td><td>動態（回應 header 揭示），超限 429</td></tr>
-<tr><td>對 VETO 的意義</td><td>AI 只能「看訂單」——自動上架 200+ 品項、改價、管經銷、庫存同步<strong>全部做不到</strong></td><td>AI 代管全流程可行（v2 評估：200 品項 API 上架 3-5 天）</td></tr>
+<tr><th></th><th>EasyStore</th><th>1shop</th><th>CMT 進銷存</th></tr>
+<tr><td>開放形式</td><td><span class="good">公開開發者平台</span>（developers.easystore.co＋Postman 文件）</td><td><span class="mid">企業方案限定</span>——API 需洽客服開通，無自助入口</td><td><span class="bad">無公開 API</span>——「代客封閉串接」模式（CMT 幫客戶接平台，不開放自家系統）</td></tr>
+<tr><td>讀寫範圍</td><td>商品/訂單/顧客/出貨/顧客群組等 <strong>26 資源，多數全 CRUD</strong></td><td><span class="bad">僅訂單 2 支 GET</span>（欄位倒是齊：品項/發票/物流追蹤）</td><td>—（Excel 匯入有；匯出敘述模糊需確認）</td></tr>
+<tr><td>Webhook</td><td><span class="good">有</span>（訂單/商品/出貨/退款等主題＋HMAC-SHA256 簽章）</td><td><span class="bad">無</span></td><td>—</td></tr>
+<tr><td>測試環境</td><td><span class="good">免費開發店</span>（可預填假資料）</td><td>無</td><td>—</td></tr>
+<tr><td>Claude Code 判定</td><td><span class="good">可代管日常營運</span>（一處例外見 4-2）</td><td><span class="bad">只能看訂單</span>＋CSV 半自動</td><td><span class="bad">傾向不可直接操作</span>（需業務最終確認）</td></tr>
 </table></div>
 
+<h3>4-2 EasyStore API 工程細節（查自官方開發者文件＋Postman 實機展開）</h3>
+<ul>
+<li><strong>資源與操作</strong>：Products（含變體/圖片/選項，全 CRUD）、Orders（建/改/取消/退款）、Customers（含購物金/點數）、Fulfillments、Collections、<strong>Groups（顧客分群，全 CRUD）</strong>、Metafields、Webhooks 等 26 類。</li>
+<li><strong>認證</strong>：唯一官方路徑＝Partner Dashboard 建 App → OAuth 授權自家店 → 取得<strong>永久 EasyStore-Access-Token</strong>。無「後台一鍵私有 App」捷徑，但流程一次性、對自動化無礙。</li>
+<li><strong>Webhook 主題</strong>：order/create・update・paid・cancel、product/create・update・delete、fulfillment、refund、channel/inventory_update 等——訂單一付款即時推播可行。</li>
+<li><strong>限制</strong>：無 bulk endpoint、無 CSV 匯入 API（200 品項＝逐筆 POST，可行但要控速）；商品圖片只吃「公開 URL」不吃檔案上傳；rate limit 數值未公開（讀 X-RateLimit header 自適應）。</li>
+<li><span class="warn"><strong>關鍵缺口：批發價格表（Price List）沒有 API</strong></span>——26 資源中無 Price List 本體；Customer 物件的 pricelist_id 是唯讀欄位。意即 <strong>AI 可管顧客分群，但「建立/修改經銷價格表」目前只能後台手動</strong>。已列入問 EasyStore 官方：是否有未公開 price-list API。</li>
+<li>生態：GitHub 僅一個非官方 PHP 通用包裝，無官方 SDK——Claude Code 直接組 REST 呼叫即可，不依賴 SDK。</li>
+</ul>
+
+<h3>4-3 1shop API 與非 API 備援</h3>
+<ul>
+<li><strong>API 開通門檻</strong>：官方文件明載「API 為<strong>企業方案功能</strong>，如需使用請聯繫 1shop 客服」——連那 2 支唯讀端點都不是標配，無公開審核流程與價格。</li>
+<li><strong>能拿到什麼</strong>：訂單全欄位（品項/貨號/金額/付款物流狀態/發票/物流追蹤碼）；認證＝URL 帶 appid+secret；限 10 請求/10 秒；無錯誤碼表。</li>
+<li><strong>寫入類全無</strong>：改價/上架/改訂單狀態沒有任何公開 API。<strong>唯一批次備援＝後台商品 CSV 匯出入</strong>（同商品 ID 更新、無 ID 新增）——半自動（人要進後台上傳）。</li>
+<li><span class="warn"><strong>RPA（瀏覽器自動化）條款風險</strong></span>：服務條款原文「不得試圖透過我們所提供的介面和操作說明以外的方法存取『服務』」＋過度消耗資源可停權——未逐字禁機器人，但足以讓平台事後認定違約。<strong>不建議走此路</strong>。</li>
+<li>無 API 路線圖、無開發者社群、GitHub 零開源串接。</li>
+</ul>
+
+<h3>4-4 CMT 進銷存：Claude Code 摸不到的一層（含公司名更正）</h3>
+<ul>
+<li><strong>公司名更正</strong>：CMT＝<strong>申己義資網股份有限公司（原名畇成科技）</strong>——1shop 文件裡的「畇成科技 ERP」就是 CMT 本尊；本報告前版誤植為「雲端行動科技」（那是另一家做電子發票的公司），特此更正。</li>
+<li><strong>無公開 API</strong>：官網無開發者文件；「API 串接」文案的意思是 <em>CMT 代替客戶去接各平台</em>（蝦皮/MOMO/EasyStore），不是開放自家系統給外部程式。</li>
+<li><strong>客製整合／私有雲（報價制）</strong>＝CMT 團隊代寫串接，非「開 API 給你自己接」。</li>
+<li><strong>資料進出</strong>：電商訂單 Excel 匯入確認有；庫存/應收「匯出」敘述模糊——列入問業務。</li>
+<li><strong>對 Claude Code 的意義</strong>：庫存帳、應收、對帳這層 AI <strong>無法直接讀寫</strong>——繞道＝人工匯出報表後交 AI 分析（半自動）。若未來要「全自動化到帳務層」，備援選項：<strong>Ragic</strong>（台灣，官方 REST API 文件齊全、含進銷存模組）可替代 CMT，但需重評月結/發票功能對等性。</li>
+<li><strong>問 CMT 業務兩題</strong>（北區 02-2781-8000）：①有無開放 REST API 或金鑰申請管道（能否讀寫庫存/銷貨單/應收）②私有雲/客製整合方案是否含 API 選項。</li>
+</ul>
+
+<h3>4-5 Claude Code 六大營運場景可行性對照</h3>
+<div class="tbl"><table>
+<tr><th>場景</th><th>EasyStore＋CMT 組合</th><th>1shop＋CMT 組合</th></tr>
+<tr><td>① 200 品項自動上架/更新</td><td><span class="good">可</span>——Products API 逐筆建（圖片先放公開網址）</td><td><span class="bad">不可</span>——CSV 半自動（人工上傳）</td></tr>
+<tr><td>② B2C 改價/上下架</td><td><span class="good">可</span>——product update API</td><td><span class="bad">不可</span></td></tr>
+<tr><td>③ 經銷分級價維護</td><td><span class="mid">半自動</span>——分群可 API 管；<strong>價格表本體後台手動</strong>（API 缺口）</td><td><span class="bad">功能本身不存在</span></td></tr>
+<tr><td>④ 訂單監控→即時通知/報表</td><td><span class="good">可（即時）</span>——webhook order/paid 推播</td><td><span class="mid">半可（輪詢）</span>——企業方案開通後 GET 輪詢</td></tr>
+<tr><td>⑤ 出貨與物流自動化</td><td><span class="good">可</span>——Fulfillments CRUD</td><td><span class="bad">不可</span></td></tr>
+<tr><td>⑥ 庫存帳/應收/對帳（CMT 層）</td><td colspan="2"><span class="mid">兩組合皆半自動</span>——CMT 無公開 API；人工匯出報表→AI 分析；全自動需換開放 ERP（如 Ragic）</td></tr>
+</table></div>
+
+<h3>4-6 串接架構建議（賈維斯代管的落地路徑）</h3>
+<ul>
+<li><strong>第一步（上線即做）</strong>：Partner 帳號建自家 App → 開發店試跑 → 正式店授權拿永久 token → Claude Code 以排程腳本呼叫 REST（品項上架、訂單日報、庫存警示）。</li>
+<li><strong>第二步</strong>：自建 EasyStore MCP server（比照本機既有 MCP 模式），把常用操作包成工具，對話式營運。</li>
+<li><strong>第三步</strong>：Webhook 接收端掛雲端小服務（訂單付款→即時 Discord 通知/自動開出貨）。</li>
+<li><strong>金鑰紅線</strong>：token 存環境變數不進版控、先在開發店演練、破壞性操作（刪商品/退款）設人工確認關卡。</li>
+</ul>
 <h2>五、刷條碼進出貨進銷存（7/16 新增維度）</h2>
 <div class="tbl"><table>
 <tr><th>環節</th><th>1shop</th><th>EasyStore</th><th>CMT 雲端進銷存（外掛層）</th></tr>
@@ -96,7 +145,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 
 <h2>六、CMT 進銷存串接與 B2B 月結全流程詳析</h2>
 <h3>6-1 CMT 是什麼、費用多少</h3>
-<p>CMT 雲端進銷存（雲端行動科技，cloudmaker.com.tw）＝本案規劃中的「進銷存＋應收＋發票」層——開店平台管前台接單，CMT 管倉庫與錢。</p>
+<p>CMT 雲端進銷存（申己義資網股份有限公司，原名畇成科技，cloudmaker.com.tw）＝本案規劃中的「進銷存＋應收＋發票」層——開店平台管前台接單，CMT 管倉庫與錢。</p>
 <div class="tbl"><table>
 <tr><th>方案</th><th>月費</th><th>本案用到的功能</th></tr>
 <tr><td>基礎款</td><td class="num">NT$2,800 起/月（33,600/年）</td><td>進銷存（進貨/銷貨/庫存）、商品條碼＋標籤列印、藍芽掃描槍、手機掃碼盤點、<strong>各期帳款應收管理／應收沖帳／應收總額</strong>、電子發票（財政部加值中心驗證）、iPad POS</td></tr>
@@ -107,9 +156,9 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 <h3>6-2 CMT × 兩平台的串接深度（本對決的隱形決勝點）</h3>
 <div class="tbl"><table>
 <tr><th></th><th>CMT × EasyStore</th><th>CMT × 1shop</th></tr>
-<tr><td>整合形式</td><td><span class="good">官方 App 掛牌於 EasyStore App Store</span>（easystore.co/apps/cmt-erp-order-synchronisation）</td><td><span class="mid">CMT 官網文案稱「已與 1shop 串接」</span>（multi-store-management 頁），無專屬整合頁</td></tr>
-<tr><td>同步範圍</td><td>即時<strong>庫存／訂單／會員</strong>同步、防超賣（官方 App 頁明載）</td><td><span class="mid">單向或雙向未寫明</span>——需向 CMT 業務確認（07-311-1183）</td></tr>
-<tr><td>結構性限制</td><td>EasyStore API 商品/訂單可讀寫＋Webhook → CMT 可回寫庫存到前台</td><td><span class="bad">1shop API 僅訂單唯讀、無 webhook</span>（§四）→ 合理推論 CMT 大概率只能「拉訂單」、<strong>無法回寫庫存到 1shop 前台</strong>＝前台庫存數不會自動更新、超賣風險自負（此為依 API 文件之推論，最終以 CMT 業務答覆為準）</td></tr>
+<tr><td>整合形式</td><td><span class="good">官方 App 掛牌於 EasyStore App Store</span>（easystore.co/apps/cmt-erp-order-synchronisation）</td><td><span class="mid">1shop 官方文件「畇成科技（＝CMT 原名）ERP 串接」</span>：後台填金鑰、1shop 依訂單狀態推貨號給 ERP 扣庫存</td></tr>
+<tr><td>同步範圍</td><td>即時<strong>庫存／訂單／會員</strong>同步、防超賣（官方 App 頁明載）</td><td><span class="bad">官方文件證實為單向</span>（1shop→ERP 推單扣庫存；ERP 不能回寫前台庫存）</td></tr>
+<tr><td>結構性限制</td><td>EasyStore API 商品/訂單可讀寫＋Webhook → CMT 可回寫庫存到前台</td><td><span class="bad">1shop API 僅訂單唯讀、無 webhook</span>（§四）→ 合理推論 CMT 大概率只能「拉訂單」、<strong>無法回寫庫存到 1shop 前台</strong>＝前台庫存數不會自動更新、超賣風險自負（前版推論，現經 1shop 官方串接文件證實）</td></tr>
 <tr><td>訂單拋轉開銷貨單</td><td>可（同步訂單→CMT 開銷貨單→庫存扣減＋應收+1 筆）</td><td>待確認</td></tr>
 </table></div>
 
@@ -187,6 +236,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.83rem;border-top:1px solid 
 <li>EasyStore「專屬品項可見性」由 ●可 下修為 ◐需確認；Wholesale Portal 方案歸屬矛盾為本輪新發現。</li>
 <li>新增條碼進出貨進銷存維度（老闆 7/16 需求）：CMT＋掃描槍為最小可行組合。</li>
 <li>新增 §六「CMT 串接與月結全流程詳析」（老闆 7/16 指出原版僅摘要級）：CMT 兩級方案功能費用、與兩平台串接深度對照（1shop 因 API 唯讀推論無法回寫庫存）、月結七步 SOP、責任分界表、導入前問 CMT 三題。</li>
+<li>§四全面改版（7/16 三路 API 深查）：EasyStore 26 資源工程盤點＋批發價格表無 API 缺口；1shop API 證實為企業方案限定；<strong>CMT 無公開 API＋公司名更正（申己義資網/原畇成科技，前版誤植雲端行動科技）</strong>；新增 Claude Code 六場景可行性表與落地架構。</li>
 <li>終局排序不變：EasyStore 仍為 VETO 首選；1shop 定位確認為「短期導購工具」而非主站候選。</li>
 </ul>
 
